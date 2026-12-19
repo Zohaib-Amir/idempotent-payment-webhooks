@@ -1,0 +1,21 @@
+{
+  "note": "SAMPLE DATA: hand-written local ledger snapshot for trying the reconcile script. sample_pay_003 has a capture recorded twice and sample_pay_004 was moved back to pending, as a handler without dedupe or ordering checks can do.",
+  "payments": [
+    { "paymentId": "sample_pay_001", "status": "paid", "amount": 2500, "lastEventId": "sample_evt_002" },
+    { "paymentId": "sample_pay_002", "status": "refunded", "amount": 1800, "lastEventId": "sample_evt_005" },
+    { "paymentId": "sample_pay_003", "status": "paid", "amount": 4200, "lastEventId": "sample_evt_007" },
+    { "paymentId": "sample_pay_004", "status": "pending", "amount": 860, "lastEventId": "sample_evt_008" },
+    { "paymentId": "sample_pay_005", "status": "paid", "amount": 1299, "lastEventId": "sample_evt_011" },
+    { "paymentId": "sample_pay_007", "status": "paid", "amount": 990, "lastEventId": "sample_evt_014" }
+  ],
+  "ledger": [
+    { "eventId": "sample_evt_002", "paymentId": "sample_pay_001", "amount": 2500 },
+    { "eventId": "sample_evt_004", "paymentId": "sample_pay_002", "amount": 1800 },
+    { "eventId": "sample_evt_005", "paymentId": "sample_pay_002", "amount": -1800 },
+    { "eventId": "sample_evt_007", "paymentId": "sample_pay_003", "amount": 4200 },
+    { "eventId": "sample_evt_007", "paymentId": "sample_pay_003", "amount": 4200 },
+    { "eventId": "sample_evt_009", "paymentId": "sample_pay_004", "amount": 860 },
+    { "eventId": "sample_evt_011", "paymentId": "sample_pay_005", "amount": 1299 },
+    { "eventId": "sample_evt_014", "paymentId": "sample_pay_007", "amount": 990 }
+  ]
+}

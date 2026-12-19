@@ -1,0 +1,27 @@
+{
+  "name": "idempotent-payment-webhooks",
+  "version": "0.1.0",
+  "description": "SQS-fed Lambda webhook consumer with event-id dedupe, forward-only payment state and a seeded failure simulator",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.6"
+  },
+  "scripts": {
+    "demo": "tsx src/demo.ts",
+    "reconcile": "tsx src/reconcile-cli.ts",
+    "test": "node --import tsx --test test/signature.test.ts test/handler.test.ts test/store.memory.test.ts test/simulator.test.ts test/reconcile.test.ts",
+    "test:ddb": "node --import tsx --test test/store.dynamodb.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "3.1194.0",
+    "@aws-sdk/lib-dynamodb": "3.1194.0"
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "8.10.165",
+    "@types/node": "26.6.12",
+    "tsx": "4.23.16",
+    "typescript": "7.1.2"
+  }
+}

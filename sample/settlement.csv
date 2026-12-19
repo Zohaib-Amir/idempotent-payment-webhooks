@@ -1,0 +1,8 @@
+# SAMPLE DATA: hand-written settlement report for trying the reconcile script. Not from any real provider.
+payment_id,status,net_amount
+sample_pay_001,paid,2500
+sample_pay_002,refunded,0
+sample_pay_003,paid,4200
+sample_pay_004,paid,860
+sample_pay_005,paid,1299
+sample_pay_006,paid,7350

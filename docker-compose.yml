@@ -1,0 +1,8 @@
+# DynamoDB Local for `npm run test:ddb`. In-memory, so all data is gone when the container stops.
+services:
+  dynamodb-local:
+    image: amazon/dynamodb-local:3.3.2
+    command: "-jar DynamoDBLocal.jar -sharedDb -inMemory"
+    working_dir: /home/dynamodblocal
+    ports:
+      - "8000:8000"
